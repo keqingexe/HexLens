@@ -68,11 +68,12 @@ export const EntropyChart: React.FC<EntropyChartProps> = ({ entropy, t }) => {
           return (
             <div
               key={i}
-              className="entropy-bar flex-1"
+              className="entropy-bar animate-bar flex-1"
               style={{
                 height: `${h}%`,
                 background: color,
-                opacity: 0.7 + (block.entropy / 8.0) * 0.3,
+                opacity: 0.72 + (block.entropy / 8.0) * 0.28,
+                animationDelay: `${Math.min(i * 4, 240)}ms`,
               }}
               title={`Offset: 0x${block.offset.toString(16).toUpperCase()}\nEntropy: ${block.entropy.toFixed(3)}`}
             />

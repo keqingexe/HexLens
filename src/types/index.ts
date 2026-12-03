@@ -1,11 +1,13 @@
 export type Severity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | 'INFO';
 export type FileKind =
-  | 'ELF' | 'PE' | 'APP_IMAGE' | 'DEB' | 'RPM' | 'SHARED_LIB'
+  | 'ELF' | 'PE' | 'MACH_O' | 'WASM' | 'JAVA_CLASS' | 'JAR' | 'APK'
+  | 'APP_IMAGE' | 'DEB' | 'RPM' | 'SHARED_LIB' | 'MSI' | 'LNK'
   | 'PDF' | 'MS_OFFICE_OLD' | 'MS_OFFICE_NEW' | 'RTF' | 'ODT'
   | 'SHELL_SCRIPT' | 'PYTHON' | 'POWER_SHELL' | 'JAVA_SCRIPT'
-  | 'BATCH_FILE' | 'VBS' | 'PHP' | 'PERL'
-  | 'ZIP' | 'RAR' | 'SEVEN_ZIP' | 'TAR_GZ'
-  | 'JPEG' | 'PNG' | 'GIF' | 'WEBP' | 'UNKNOWN';
+  | 'BATCH_FILE' | 'VBS' | 'PHP' | 'PERL' | 'RUBY'
+  | 'HTML' | 'SVG' | 'XML' | 'JSON' | 'SQL' | 'PLAIN_TEXT'
+  | 'ZIP' | 'RAR' | 'SEVEN_ZIP' | 'TAR_GZ' | 'XZ' | 'BZ2' | 'ZSTD' | 'ISO' | 'SQLITE'
+  | 'JPEG' | 'PNG' | 'GIF' | 'WEBP' | 'BMP' | 'ICO' | 'AUDIO_VIDEO' | 'UNKNOWN';
 
 export type IocKind = 'IPV4' | 'URL' | 'DOMAIN' | 'BASE64_BLOB' | 'DANGEROUS_CALL' | 'SUSPICIOUS_STRING';
 
@@ -145,10 +147,13 @@ export interface AnalysisReport {
   pe_info: PeInfo | null;
   strings: StringEntry[];
   risk: RiskScore;
+  header_bytes: number[];
+  byte_histogram: number[];
+  format_notes: string[];
   analysis_duration_ms: number;
   timestamp: string;
 }
 
-export type TabId = 'overview' | 'structure' | 'hidden' | 'network' | 'strings';
+export type TabId = 'overview' | 'structure' | 'hex' | 'hidden' | 'network' | 'strings';
 
 export type Language = 'tr' | 'en' | 'de' | 'ru' | 'pt' | 'es' | 'fr' | 'ja' | 'ko' | 'zh';

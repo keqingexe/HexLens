@@ -2,8 +2,6 @@ pub mod analyzer;
 pub mod commands;
 pub mod types;
 
-use tauri::Manager;
-
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -14,6 +12,7 @@ pub fn run() {
             commands::analyze_file,
             commands::get_file_strings,
             commands::export_json_report,
+            commands::get_system_locale,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
